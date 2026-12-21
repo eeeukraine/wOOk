@@ -152,7 +152,7 @@ class Command(BaseCommand):
     help = "Создаёт расширенный демонстрационный каталог MOOC, учебные шаги, попытки и чаты. Команда идемпотентна."
 
     def handle(self, *args, **options):
-        admin, _ = User.objects.get_or_create(username="admin", defaults={"role": User.Role.ADMIN, "first_name":"Александр", "last_name":"Администратор", "email":"admin@opencampus.local", "is_staff":True, "is_superuser":True})
+        admin, _ = User.objects.get_or_create(username="admin", defaults={"role": User.Role.ADMIN, "first_name":"Александр", "last_name":"Администратор", "email":"admin@levora.local", "is_staff":True, "is_superuser":True})
         admin.role = User.Role.ADMIN
         admin.is_staff = True
         admin.is_superuser = True
@@ -161,7 +161,7 @@ class Command(BaseCommand):
 
         teachers = []
         for username, first, last, password, headline in TEACHERS:
-            teacher, _ = User.objects.get_or_create(username=username, defaults={"role":User.Role.TEACHER, "first_name":first, "last_name":last, "email":f"{username}@opencampus.local"})
+            teacher, _ = User.objects.get_or_create(username=username, defaults={"role":User.Role.TEACHER, "first_name":first, "last_name":last, "email":f"{username}@levora.local"})
             teacher.role = User.Role.TEACHER
             teacher.first_name = first
             teacher.last_name = last
@@ -215,18 +215,18 @@ class Command(BaseCommand):
             teacher.credentials = profile_data.get("credentials", [])
             teacher.achievements = profile_data.get("achievements", [])
             teacher.bio = profile_data.get("bio", "")
-            teacher.email = f"{username}@opencampus.local"
+            teacher.email = f"{username}@levora.local"
             teacher.set_password(password)
             teacher.save()
             teachers.append(teacher)
 
         students = []
         for username, first, last in STUDENTS:
-            student, _ = User.objects.get_or_create(username=username, defaults={"role":User.Role.STUDENT, "first_name":first, "last_name":last, "email":f"{username}@opencampus.local"})
+            student, _ = User.objects.get_or_create(username=username, defaults={"role":User.Role.STUDENT, "first_name":first, "last_name":last, "email":f"{username}@levora.local"})
             student.role = User.Role.STUDENT
             student.first_name = first
             student.last_name = last
-            student.email = f"{username}@opencampus.local"
+            student.email = f"{username}@levora.local"
             student.set_password("student12345")
             student.save()
             students.append(student)

@@ -1,7 +1,8 @@
 from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from education.views import (
@@ -32,5 +33,12 @@ urlpatterns = [
     path("api/", include(router.urls)),
 ]
 
+# For a demo deployment, media URLs can be served directly. This makes uploaded
+# covers/attachments viewable, but URLs are public to anyone who has the link.
+# For real student data, replace this with authenticated file downloads or object storage.
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+elif settings.SERVE_MEDIA:
+    urlpatterns += [
+        re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
+    ]

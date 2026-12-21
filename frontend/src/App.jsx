@@ -44,7 +44,7 @@ function AuthDialog({ onClose, onAuth, initialMode = 'login' }) {
   return <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
     <section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-dialog-title" onMouseDown={(e) => e.stopPropagation()}>
       <button className="modal-close icon-plain" type="button" onClick={onClose} aria-label="Закрыть"><X size={19}/></button>
-      <div className="dialog-brand"><div className="brand-symbol"><GraduationCap size={21}/></div><strong>Открытый кампус</strong></div>
+      <div className="dialog-brand"><div className="brand-symbol"><img className="brand-image" src="/levora-symbol.png" alt="" /></div><strong>Levora</strong></div>
       <h2 id="auth-dialog-title">{mode === 'login' ? 'Войти в аккаунт' : 'Создать аккаунт'}</h2>
       <p className="auth-desc">{mode === 'login' ? 'Войдите, чтобы записаться на курс и сохранять прогресс.' : 'Регистрация бесплатная. После регистрации вы получите аккаунт студента.'}</p>
       <form className="dialog-form" onSubmit={submit}>
@@ -72,9 +72,9 @@ function Shell({ user, theme, toggleTheme, onLogout, onAuth, onProfileUpdated })
   return <div className="app-shell">
     <header className="site-header">
       <div className="site-header-inner">
-        <NavLink to="/" className="header-brand" aria-label="Открытый кампус — главная">
-          <span className="brand-symbol"><GraduationCap size={21}/></span>
-          <span className="header-brand-copy"><strong>Открытый кампус</strong><small>ОНЛАЙН-КУРСЫ</small></span>
+        <NavLink to="/" className="header-brand" aria-label="Levora — главная">
+          <span className="brand-symbol"><img className="brand-image" src="/levora-symbol.png" alt="" /></span>
+          <span className="header-brand-copy"><strong>Levora</strong><small>ОНЛАЙН-ОБУЧЕНИЕ</small></span>
         </NavLink>
         <nav className="header-nav" aria-label="Основная навигация">
           <NavLink to="/" end>Главная</NavLink>
@@ -1070,7 +1070,7 @@ function UsersPage() {
 function CertificatesPage() {
   const [certs,setCerts]=useState([]);const [loading,setLoading]=useState(true)
   useEffect(()=>{api('/certificates/').then(r=>setCerts(listFrom(r))).catch(()=>{}).finally(()=>setLoading(false))},[])
-  return <><PageHeading eyebrow="ВАШИ ДОСТИЖЕНИЯ" title="Сертификаты" description="Подтверждения завершённых программ обучения сохраняются в вашем профиле."/>{loading?<LoadingState/>:certs.length?<div className="certificate-grid">{certs.map(c=><div className="certificate-card" key={c.id}><div className="certificate-pattern">✦</div><div className="certificate-mark"><GraduationCap size={25}/></div><span>ОТКРЫТЫЙ КАМПУС · СЕРТИФИКАТ</span><h2>{c.course_title}</h2><p>Настоящим подтверждается успешное завершение образовательной программы.</p><strong>{c.student_name}</strong><small>Выдан {fmtDate(c.issued_at)}</small><code>{String(c.code).slice(0,18).toUpperCase()}</code></div>)}</div>:<EmptyState icon={Award} title="Сертификатов пока нет" text="Завершите все уроки и успешно выполните задания курса. После этого в карточке курса можно запросить сертификат."/>}</>
+  return <><PageHeading eyebrow="ВАШИ ДОСТИЖЕНИЯ" title="Сертификаты" description="Подтверждения завершённых программ обучения сохраняются в вашем профиле."/>{loading?<LoadingState/>:certs.length?<div className="certificate-grid">{certs.map(c=><div className="certificate-card" key={c.id}><div className="certificate-pattern">✦</div><div className="certificate-mark"><GraduationCap size={25}/></div><span>LEVORA · СЕРТИФИКАТ</span><h2>{c.course_title}</h2><p>Настоящим подтверждается успешное завершение образовательной программы.</p><strong>{c.student_name}</strong><small>Выдан {fmtDate(c.issued_at)}</small><code>{String(c.code).slice(0,18).toUpperCase()}</code></div>)}</div>:<EmptyState icon={Award} title="Сертификатов пока нет" text="Завершите все уроки и успешно выполните задания курса. После этого в карточке курса можно запросить сертификат."/>}</>
 }
 
 function LoadingState() { return <div className="loading-state"><span className="spinner"/><span>Загружаем данные…</span></div> }
