@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: open-campus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: eduspace
+      POSTGRES_USER: eduspace_user
+      POSTGRES_PASSWORD: "12345"
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - eduspace_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eduspace_user -d eduspace"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  eduspace_pgdata:
